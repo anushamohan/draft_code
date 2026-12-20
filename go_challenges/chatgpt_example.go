@@ -3,12 +3,13 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	openai "github.com/sashabaranov/go-openai"
 )
 
 func main() {
-	client := openai.NewClient("sk-1234567890abcdef1234567890abcdef")
+	client := openai.NewClient(os.Getenv("OPENAI_API_KEY"))
 	response, err := client.CreateChatCompletion(
 		context.Background(),
 		openai.ChatCompletionRequest{
